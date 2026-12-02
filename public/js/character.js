@@ -1,5 +1,11 @@
 /* Armas, skins e modelo procedural do personagem */
-const W=[{n:'FUZIL',rate:.095,dmg:9,pel:1,spr:.014,mag:30,rl:2.2,rng:70,c:0xffd070,az:.46,aw:.15,ap:.045},{n:'ESCOPETA',rate:.85,dmg:0,pel:8,spr:.07,mag:6,rl:2,rng:16,c:0xffffff,az:.66,aw:.1,ap:.034}];
+/* ARMAS · rate=cadência(s) · dmg=dano (por pellet na escopeta) · hs=multiplicador de headshot · spr=dispersão base · hip=multiplicador sem mirar · fo=[dist. dano cheio, dist. dano mínimo, fração mínima]
+   auto=segura pra rajada (0 = semiautomática, um clique por tiro) · blm=abertura da mira por tiro · kick=coice vertical · yj=coice lateral · shk=tremida da câmera · mz=posição do fogo no cano
+   az/aw/ap = recarga ativa: início da zona, largura da zona e largura da faixa PERFEITA (no começo da zona) */
+const W=[{n:'FUZIL',rate:.1,dmg:8,hs:1.75,pel:1,spr:.011,hip:1.6,mag:60,rl:2.3,rng:80,fo:[28,80,.55],c:0xffd070,tw:.016,auto:1,blm:.085,kick:.0055,yj:.005,shk:.22,mz:-1.08,az:.38,aw:.17,ap:.05},
+ {n:'ESCOPETA',rate:.85,dmg:16,hs:1,pel:9,spr:.062,hip:1.15,mag:8,rl:2.1,rng:20,fo:[3.5,16,.15],c:0xffffff,tw:.008,auto:0,blm:0,kick:.05,yj:.012,shk:.9,mz:-.88,az:.52,aw:.14,ap:.04},
+ {n:'PISTOLA',rate:.17,dmg:20,hs:2.2,pel:1,spr:.007,hip:1.5,mag:12,rl:1.5,rng:60,fo:[22,60,.6],c:0xffe6b0,tw:.013,auto:0,blm:.22,kick:.022,yj:.006,shk:.3,mz:-.36,az:.42,aw:.18,ap:.055}];
+const GN0=2; // granadas por vida
 const LP={skin:0xd8a47f,hair:0x3b2a1c,helmet:false,beard:false,pants:0x5c6a58},LB={skin:0xb98562,hair:0x1c1612,helmet:true,beard:true,pants:0x6a5a52,ar:2,sh:1,kn:1,bk:1,bc:0x2a2a2a};
 Object.assign(LP,{hs:1,hg:0,band:0,bc:0xd4351c,gl:0,eye:0x5a3a22,beard:0,ac:0x3a6ea5,ar:0,sh:0,kn:0,bk:0});const SKD=Object.assign({},LP);
 try{Object.assign(LP,JSON.parse(localStorage.getItem('arenax1.skin')||'{}'))}catch(e){}
@@ -40,7 +46,7 @@ sp(.26,PT,0,.02,0,ch,1.3,.6,.9,'camo');const belt=cy(.33,.33,.07,0x1e1a14,0,.03,
 [-1,1].forEach(s=>sp(.19,col,s*.15,.47,-.205,ch,1.05,.78,.38,'armor'));bx(.05,.3,.06,GR,0,.44,-.27,ch,'armor');[.2,.27].forEach((y,i)=>bx(.3-i*.04,.06,.05,GR,0,y,-.235,ch,'armor'));
 cap(.095,.115,.1,SK,0,.75,0,ch);[-1,1].forEach(s=>sp(.16,col,s*.24,.7,.02,ch,1.5,.5,1.1,'armor'));cy(.14,.17,.06,GR,0,.69,0,ch,'armor');
 /* cabeça: rosto com olhos, sobrancelhas, nariz, boca, orelhas, cabelo/capacete */
-const hd=gr(0,.86,0,ch);g.hd=hd;
+const hd=gr(0,.86,0,ch);g.hd=hd;hd.userData.head=1;
 const hm=new T.Mesh(headGeo(),mat(SK));hd.add(hm);
 if(L.beard){sp(.12,L.hair,0,-.1,-.05,hd,.98,.75,.95);sp(.05,L.hair,0,-.06,-.17,hd,1.8,.25,.4)}
 const lip=new T.Color(SK).multiplyScalar(.75).lerp(new T.Color(0x9a3b3b),.35).getHex();
@@ -52,7 +58,7 @@ const hc=new T.Mesh(new T.SphereGeometry(HM?.22:.205,28,18,0,Math.PI*2,0,Math.PI
 if(!HM){if(HS)sp(.17,L.hair,0,-.02,.075,hd,1,1.05,.9);[-1,1].forEach(s=>{const e=cy(.05,.05,.03,0x222222,s*.19,0,.01,hd);e.rotation.z=Math.PI/2})}
 const arm=gr(0,.5,0,ch);g.arm=arm;
 const gun=gr(.1,-.12,-.7,arm);g.gun=gun;
-const gL=gr(0,0,0,gun),gN=gr(0,0,0,gun);g.gL=gL;g.gN=gN;
+const gL=gr(0,0,0,gun),gN=gr(0,0,0,gun),gP=gr(0,0,0,gun);g.gL=gL;g.gN=gN;g.gP=gP;g.gW=[gL,gN,gP];
 const rx=(m,a)=>{m.rotation.x=a;return m},M1=0x24272a,M2=0x15171a,M3=0x3b3f43,MTL=0x8d9399,OR=0xd4351c,WD=0x5a3a22;
 /* FUZIL: receptor, trilho com mira, guarda-mão, cano com quebra-chama, carregador, empunhadura, coronha e serra */
 bx(.1,.15,.62,M1,0,0,.08,gL);bx(.104,.035,.22,OR,0,.03,.1,gL);
@@ -68,6 +74,9 @@ cy(.042,.042,.62,M3,0,.03,-.45,gN).rotation.x=Math.PI/2;cy(.03,.03,.5,MTL,0,-.04
 cy(.06,.047,.07,M2,0,.03,-.78,gN).rotation.x=Math.PI/2;bx(.02,.04,.02,M2,0,.085,-.72,gN);bx(.07,.015,.36,MTL,0,.082,-.4,gN);
 bx(.11,.09,.24,WD,0,-.03,-.22,gN);bx(.115,.02,.24,M2,0,-.078,-.22,gN);
 rx(bx(.085,.17,.3,WD,0,-.04,.46,gN),.06);bx(.09,.19,.03,M2,0,-.04,.62,gN);rx(bx(.06,.17,.07,M2,0,-.15,.14,gN),-.25);
+/* PISTOLA PESADA: ferrolho longo, trilho inferior (mão de apoio), empunhadura inclinada */
+bx(.07,.085,.4,M1,0,.035,-.06,gP);bx(.074,.02,.13,OR,0,.06,.03,gP);bx(.05,.02,.36,M2,0,.085,-.07,gP);bx(.03,.03,.03,M2,0,.1,.12,gP);bx(.015,.025,.015,M2,0,.1,-.24,gP);
+cy(.019,.019,.08,MTL,0,.035,-.29,gP).rotation.x=Math.PI/2;bx(.06,.045,.14,M3,0,-.025,-.17,gP);rx(bx(.062,.18,.085,M2,0,-.1,.09,gP),.22);bx(.016,.05,.07,M2,0,-.045,-.01,gP);
 const mzG=gr(0,0,-1.05,gun);g.mz=mzG;mzG.visible=false;[[.07,0xffe9a0],[.12,0xff9a30]].forEach(([r,c])=>{const m=new T.Mesh(new T.SphereGeometry(r,8,6),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.85}));m.scale.z=1.8;mzG.add(m)});
 [[[.5,.08,0],[.44,-.2,-.25],[.16,-.12,-.58]],[[-.5,.08,0],[-.42,-.24,-.3],[-.02,-.1,-.9]]].forEach(([S,E,H])=>{
  capb(S,E,.105,.088,PT,arm,'camo');capb(E,H,.075,.056,SK,arm);{const L2=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);capb(L2(E,H,.15),L2(E,H,.72),.088,.074,col,arm,'armor');capb(L2(E,H,.68),L2(E,H,.74),.092,.09,GR,arm)} // braçadeirasp(.092,PT,...E,arm,1,1,1,'camo');sp(.1,col,...E,arm,1,1,1,'armor');
@@ -92,7 +101,7 @@ const mzG=gr(0,0,-1.05,gun);g.mz=mzG;mzG.visible=false;[[.07,0xffe9a0],[.12,0xff
  if(L.bk){bx(.4,.45,.2,0x2c3027,0,.35,.4,ch,'camo');cy(.08,.08,.38,bc,0,.62,.42,ch).rotation.z=Math.PI/2}}
 g.traverse(m=>{if(m.isMesh&&!m.material.isMeshBasicMaterial){m.castShadow=true;m.receiveShadow=true}});g.scale.setScalar(.93);sc.add(g);return g}
 function reskin(){const o=P.g,v=o.visible;sc.remove(o);o.traverse(m=>{if(m.geometry)m.geometry.dispose()});P.g=mk(LP.ac,LP);P.g.visible=v}
-function fighter(col,x,z,yaw,sk){return{g:mk(col,sk||(col==0x3a6ea5?LP:LB)),shd:(()=>{const m=new T.Mesh(new T.CircleGeometry(.6,18),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.18,depthWrite:false}));m.rotation.x=-Math.PI/2;sc.add(m);return m})(),sx:x,sz:z,sy:yaw,x,z,yaw,hp:100,w:0,ammo:[30,6],rl:0,cd:0,last:-9,hurtT:-9,dead:0,cover:null,crouch:false,score:0,cr:0,vx:0,vz:0,spd:0,slide:null,vault:null,cn:null,roll:null,rush:null,rwant:false,hn:0,y:0,vy:0,air:0,mantle:null,sd:null,sdc:0,sk:0,rs:0,am:0,dr:0,ar:null,bst:[1,1],pk:0,pkT:0,pks:1,po:0,psr:1,lean:0,rmsg:0,rc:0,rcv:0,land:0,ct:0,ce:0,ph:0,rec:0,fl:0,ap:0,pj:[0,0,0,0,0,0]}}
+function fighter(col,x,z,yaw,sk){return{g:mk(col,sk||(col==0x3a6ea5?LP:LB)),shd:(()=>{const m=new T.Mesh(new T.CircleGeometry(.6,18),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.18,depthWrite:false}));m.rotation.x=-Math.PI/2;sc.add(m);return m})(),sx:x,sz:z,sy:yaw,x,z,yaw,hp:100,w:0,pw:1,ammo:W.map(w=>w.mag),gn:GN0,mel:null,thr:null,gaim:0,blm:0,rl:0,cd:0,last:-9,hurtT:-9,dead:0,cover:null,crouch:false,score:0,cr:0,vx:0,vz:0,spd:0,slide:null,vault:null,cn:null,roll:null,rush:null,rwant:false,hn:0,y:0,vy:0,air:0,mantle:null,sd:null,sdc:0,sk:0,rs:0,am:0,dr:0,ar:null,bst:W.map(()=>1),pk:0,pkT:0,pks:1,po:0,psr:1,lean:0,rmsg:0,rc:0,rcv:0,land:0,ct:0,ce:0,ph:0,rec:0,fl:0,ap:0,pj:[0,0,0,0,0,0]}}
 const P=fighter(0x3a6ea5,0,20,0),B=fighter(0xa5443a,0,-20,Math.PI);
 B.t=0;B.mode='cover';B.tx=0;B.tz=-20;B.react=0;
 let now=0,locked=false,over=false,fireBuf=0,hitT=-9,killT=-9,rsLock=false,qa=null,dmgT=-9,recA=0;const DR=.6;/* DR = tempo de sacar a arma */const K={};let aim=false,fire1=false,pitch=0;

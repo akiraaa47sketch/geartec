@@ -5,7 +5,7 @@
 <div id="xh"><b></b><u class="a"></u><u class="b"></u><u class="c"></u><u class="d"></u></div>
 <div id="hm"><i style="--r:45deg"></i><i style="--r:135deg"></i><i style="--r:225deg"></i><i style="--r:315deg"></i></div>
 <div id="sc"><span class="nm" id="n1">VOCÊ</span><b id="s1">0</b><span class="sep"></span><b id="s2">0</b><span class="nm" id="n2">BOT</span></div>
-<div id="wp"><div id="wpr"><div id="wpi"></div><div id="wpa"><span id="amN">30</span><span id="amM">/30</span></div></div><div id="ar"><div id="arz"></div><div id="arp"></div><div id="arm"></div></div><div id="sl"></div></div>
+<div id="wp"><div id="wpr"><div id="wpi"></div><div id="wpa"><span id="amN">30</span><span id="amM">/30</span></div></div><div id="ar"><div id="arz"></div><div id="arp"></div><div id="arm"></div></div><div id="sl"></div><div id="gn"><svg viewBox="0 0 24 30"><rect x="8" y="1" width="8" height="5" rx="1"/><path d="M17 3h3v2h-3z"/><ellipse cx="12" cy="18" rx="9" ry="11"/></svg><b id="gnc">2</b></div></div>
 <div id="hpw"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#0b0d10aa" stroke="#ffffff22" stroke-width="5"/><circle id="hpr" cx="32" cy="32" r="22" fill="none" stroke="#d4351c" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><div id="hpn">100</div></div>
 <div id="di"><i></i></div><div id="pd"></div><div id="fps"></div><div id="hint"></div><div id="msg"></div></div>
 <div id="ov" class="main">
@@ -16,15 +16,19 @@
 <div class="scr wide" id="scr-set"><div class="ttl">CONFIGURAÇÕES</div><div class="tabs" id="tabs"></div><div class="opts" id="setbody"></div><button class="mb sec" data-a="back">VOLTAR</button></div>
 <div class="scr wide" id="scr-skin" style="width:min(92vw,540px)"><div class="ttl">PERSONALIZAR</div><div class="tabs" id="sktabs"></div><div class="opts" id="skbody"></div><div class="tabs"><button data-a="skrand">ALEATÓRIO</button><button data-a="skreset">RESTAURAR</button></div><div class="tag" style="margin:0">Arraste na tela para girar o personagem</div><button class="mb sec" data-a="back">VOLTAR</button></div>
 <div class="scr wide" id="scr-help"><div class="ttl">CONTROLES</div><div id="help">
-<b>Mover</b><span>WASD mover · Mouse mirar · Shift+W = Corrida (acelera aos poucos · A/D curvam a corrida aos poucos e a câmera acompanha · o mouse não gira a câmera durante a corrida) · C no sprint = Slide · F = pular / vault / mantle</span>
-<b>Armas</b><span>Botão esquerdo atira · Botão direito mira · 1 Fuzil · 2 Escopeta · Q ou roda do mouse alterna (sacar leva ~0,6s) · R recarrega</span>
-<b>Recarga</b><span>Aperte R de novo na zona clara da barra (canto superior direito) = recarga instantânea + dano extra no pente. Cada arma tem a sua zona.</span>
-<b>Cobertura</b><span>Espaço = corre até a cobertura (ou cambalhota) · A/D move na parede · W+Espaço transpõe (com inimigo do outro lado = VOADORA que atordoa) · A/D+Espaço troca de cobertura (na ponta de pilares/caixotes: contorna a quina) · S sai da cobertura · cobertura alta (paredes, pilares): só atira pela ponta · S+Espaço cambalhota</span>
+<b>Mover</b><span>WASD mover · Mouse mirar · <b>segure ESPAÇO</b> (ou Shift) = CORRIDA: câmera baixa e tremida, arranca rápido, vira devagar e não atira (mirar ou atirar freia) · correr de frente numa cobertura = gruda nela · A/D curvam a corrida e a câmera acompanha (mexer o mouse também guia) · C na corrida = Slide · F = pular / vault / mantle</span>
+<b>Esquiva</b><span>Toque em ESPAÇO + direção, longe de cobertura = cambalhota pra esse lado (pra trás e pros lados sai na hora) · pra frente: toque = cambalhota, segurar = corrida · ainda segurando depois da cambalhota ou do vault = continua correndo</span>
+<b>Armas</b><span>Botão esquerdo atira · Botão direito mira · 1 Fuzil (automático, 60 balas) · 2 Escopeta (8 cartuchos, um clique por tiro) · 3 Pistola (12, um clique por tiro) · Q volta pra arma anterior · roda do mouse troca (sacar leva ~0,6s) · R recarrega</span>
+<b>Tiro</b><span>Na cabeça dá mais dano (fuzil 1,75x · pistola 2,2x) · mirar fecha a dispersão; sem mirar, andando ou às cegas abre · rajada longa do fuzil abre a mira (solte o gatilho que ela fecha) · escopeta: padrão fixo de 9 pellets, colado (até ~2,6 m) = GIB, perto derruba de um tiro, mais longe precisa de dois · dano cai com a distância</span>
+<b>Recarga</b><span>Aperte R de novo durante a recarga: faixa BRANCA (começo da zona clara) = PERFEITA (pente cheio na hora + 20% de dano, traçante laranja) · resto da zona clara = BOA (pente cheio na hora) · fora da zona = TRAVA (+1,2s)</span>
+<b>Corpo a corpo</b><span>E (ou botão do meio do mouse) = coronhada: investida curta, 40 de dano, termina inimigo derrubado · perto de inimigo derrubado, E = EXECUÇÃO</span>
+<b>Granada</b><span>Segure G = mostra o arco (mire com o mouse) · solte = arremessa · 2 por vida · quica e explode 1,6s depois · colada = GIB, até ~6,5 m dá dano · cobertura no meio reduz o dano · a sua também machuca você</span>
+<b>Cobertura</b><span>Espaço = corre até a cobertura (de mais longe se estiver correndo) · A/D move na parede · W+Espaço transpõe (com inimigo do outro lado = VOADORA que atordoa) · A/D+Espaço troca de cobertura (na ponta de pilares/caixotes: contorna a quina) · S sai da cobertura · S+Espaço sai rolando · cobertura alta (paredes, pilares): só atira pela ponta · apertar Espaço no meio do deslize já encadeia a próxima ação (deslizar e sair rolando)</span>
 <b>Cantos</b><span>Na ponta: Espaço+W+A/D = Corner Rush · A/D + botão direito = espiar o canto (só assim) · segurando a mira, W (com ou sem A/D) troca para mirar por cima da cobertura e soltar W + A/D volta pro canto · clique enquanto mira = atira · atirar sem mirar na cobertura = tiro cego</span>
-<b>Derrubado</b><span>Vida zerada sem gib = você cai e rasteja (sangra em 12s). Perto de um inimigo derrubado: E (ou X no controle) = EXECUÇÃO. Tiros também terminam. Dá pra desligar no treino e na sala.</span>
+<b>Derrubado</b><span>Vida zerada sem gib = você cai e rasteja (sangra em 12s). Perto de um inimigo derrubado: E (ou X / B no controle) = EXECUÇÃO. Tiros e coronhada também terminam. Dá pra desligar no treino e na sala.</span>
 <b>Câmera</b><span>V troca o ombro da câmera · na cobertura a câmera vai pro lado que você anda</span>
-<b>Dica</b><span>Escopeta colada na cara (até ~3,5 m) = GIB instantâneo · tomar tiro deixa você mais lento por um instante</span>
-<b>Controle</b><span>Binds, sensibilidade e aim assist em CONFIGURAÇÕES › CONTROLE. Padrão: analógico esq. move · analógico dir. mira · LT mira · RT atira · A: toque = cobertura / cambalhota / transpor / trocar de cobertura, segurar = Corrida · B slide · X pular / vault · RB recarrega (RB de novo na zona clara = recarga ativa) · Y alterna arma · ← Escopeta · → Fuzil · na ponta da cobertura, analógico pra frente + lado e toque em A = Corner Rush · Start pausa · nos menus: direcional + A (ok) + B (voltar)</span>
+<b>Dica</b><span>Tomar tiro deixa você mais lento por um instante e corta a corrida · deslize na cobertura e saia rolando ou correndo pra se mexer rápido entre coberturas · granada tira o inimigo de trás da cobertura</span>
+<b>Controle</b><span>Binds, sensibilidade e aim assist em CONFIGURAÇÕES › CONTROLE. Padrão: analógico esq. move · analógico dir. mira · LT mira · RT atira · A: toque = cobertura / esquiva / transpor / trocar de cobertura, segurar = Corrida · B coronhada / execução · LB segurar = granada (solte pra arremessar) · L3 slide · X pular / vault · RB recarrega (RB de novo na zona clara = recarga ativa) · Y alterna arma · ← Escopeta · → Fuzil · ↓ Pistola · na ponta da cobertura, analógico pra frente + lado e toque em A = Corner Rush · Start pausa · nos menus: direcional + A (ok) + B (voltar)</span>
 </div><button class="mb sec" data-a="back">VOLTAR</button></div>
 <div class="scr wide" id="scr-mp"><div class="ttl">MULTIPLAYER</div><input class="in" id="mpn" maxlength="14" placeholder="SEU NOME"><div class="opts" id="mplist"></div>
 <button class="mb" data-a="mpcreate">CRIAR SALA</button><button class="mb sec" data-a="mprefresh">ATUALIZAR LISTA</button><button class="mb sec" data-a="mpback">VOLTAR</button><div class="tag" id="mpst" style="margin:0"></div></div>
@@ -38,6 +42,7 @@
 <script src="js/character.js"></script>
 <script src="js/combat.js"></script>
 <script src="js/player.js"></script>
+<script src="js/grenade.js"></script>
 <script src="js/bot.js"></script>
 <script src="js/render.js"></script>
 <script src="js/menu.js"></script>
