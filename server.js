@@ -2,6 +2,8 @@
 const http=require('http'),fs=require('fs'),path=require('path'),{WebSocketServer}=require('ws');
 const PORT=process.env.PORT||3000;
 const PUB=path.join(__dirname,'public');
+const KILLS=[5,10,15,20,30,50],MAXP=[2,3,4,6,8],TEAMS=[0,2,3,4]; // índices usados em cfg: k, m, t (map reservado p/ futuros mapas)
+const rooms=new Map();let nid=1;
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
 const srv=http.createServer((q,s)=>{
   if(q.url==='/health'){s.writeHead(200);return s.end('ok')}
@@ -44,6 +46,7 @@ const H=Object.assign(Object.create(null),{
     for(const q of r.players.values()){q.kills=q.deaths=0;q.dt=0}r.state='playing';bc(r);all(r,{t:'start'})},
   st(p,m){const r=p.room;if(r&&r.state==='playing'&&m.s)all(r,{t:'st',id:p.id,s:m.s},p)},
   fire(p,m){const r=p.room;if(r&&r.state==='playing')all(r,{t:'fire',id:p.id,o:m.o,e:m.e,w:m.w},p)},
+  gren(p,m){const r=p.room;if(!r||r.state!=='playing')return;const v3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a.map(x=>num(x,-200,200)):null,o=v3(m.o),v=v3(m.v);if(o&&v)all(r,{t:'gren',id:p.id,o,v},p)}, // granada: repassa origem e velocidade (cada cliente simula o voo)
   dmg(p,m){const r=p.room;if(!r||r.state!=='playing')return;const v=r.players.get(m.to);if(!v||v===p)return;
     if(nt(r)&&v.team===p.team)return; // sem fogo amigo
     send(v,{t:'dmg',from:p.id,d:num(m.d,0,999),gib:!!m.gib})},
